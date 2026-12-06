@@ -1,0 +1,25 @@
+---
+import IndexData from "../datas/index.json";
+import { Icon } from "astro-icon/components";
+const {year} = Astro.props;
+---
+
+<footer>
+    <div class="py-4 flex items-center flex-col">
+        <h2 class="text-xl">{IndexData.fullname}</h2>
+        <p>{IndexData.major} student on {IndexData.school}</p>
+        <div class="flex gap-2">
+            <div class="flex">
+                <a href={IndexData.socials.linkedin}>
+                    <Icon name="lucide:linkedin" class="my-1 mx-2" aria-label="Linkedin Profile" />
+                </a>
+            </div>
+            <div class="flex">
+                <a href={IndexData.socials.github}>
+                    <Icon name="lucide:github" class="my-1 mx-2" aria-label="GitHub Profile" />
+                </a>
+            </div>
+        </div>
+        <p class="mt-4">&copy; {year} {IndexData.fullname}</p>
+    </div>
+</footer>

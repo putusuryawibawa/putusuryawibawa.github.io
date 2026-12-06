@@ -1,0 +1,55 @@
+---
+import IndexData from "../datas/index.json";
+import Layout from "../layouts/Layout.astro";
+import SkillCard from "../components/skill-card.astro";
+
+import "../styles/global.css";
+import { Icon } from 'astro-icon/components';
+---
+
+
+<Layout title="Putu Surya's Portfolio" description="Personal portfolio showcasing my cybersecurity projects, experiences, and activities.">
+    <main class="flex flex-col flex-1 mx-auto w-4/5 max-w-5xl px-4 md:px-8 gap-16">
+        <section class="flex flex-col gap-2">
+            <h1 class="text-3xl md:text-5xl">{IndexData.fullname}</h1>
+            <h2 class="text-xl md:text-3xl">{IndexData.school} {IndexData.major} {IndexData.education}</h2>
+            <p>{IndexData.description}</p>
+            <div class="flex flex-wrap gap-3">
+                <a
+                    href={IndexData.socials.linkedin}
+                    class="flex items-center gap-2 border rounded-md p-3 hover:bg-gray-700 focus-visible:outline-emerald-400"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <Icon name="lucide:linkedin" aria-hidden="true" />
+                    <span>LinkedIn</span>
+                </a>
+                <a
+                    href={IndexData.socials.github}
+                    class="flex items-center gap-2 border rounded-md p-3 hover:bg-gray-700 focus-visible:outline-emerald-400"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <Icon name="lucide:github" aria-hidden="true" />
+                    <span>GitHub</span>
+                </a>
+                <a
+                    href={IndexData.socials.cv}
+                    class="flex items-center gap-2 border border-amber-300 rounded-md p-3 hover:bg-gray-700"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <Icon name="lucide:file-user" aria-hidden="true" />
+                    <span>CV</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="flex flex-col gap-4">
+            <h2 class="text-2xl">Skills</h2>
+            {IndexData.skills.map((skill) => (
+                <SkillCard skill={skill} />
+            ))}
+        </section>
+    </main>
+</Layout>

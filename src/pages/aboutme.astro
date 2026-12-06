@@ -1,0 +1,39 @@
+---
+import Layout from "../layouts/Layout.astro";
+import IndexData from "../datas/index.json";
+
+import "../styles/global.css";
+import { Icon } from "astro-icon/components";
+---
+
+<Layout>
+    <main class="flex flex-col flex-1 mx-auto w-4/5 max-w-5xl px-4 md:px-8 gap-16">
+        <section>
+            <h1 class="text-3xl md:text-5xl">{IndexData.fullname}</h1>
+            <h2 class="text-xl md:text-3xl">{IndexData.school} {IndexData.major} {IndexData.education}</h2>
+            <p>{IndexData.description}</p>
+        </section>
+
+        <section>
+            <h2 class="text-2xl">Follow Me on Social Media Below!</h2>
+            <div class="flex flex-col gap-4">
+                <a href={IndexData.socials.linkedin} class="flex flex-row border gap-2 items-center p-3 rounded-md hover:bg-gray-700" aria-label="Linkedin Profile" target="_blank" rel="noopener noreferrer">
+                    <Icon name="lucide:linkedin" class="my-1 mx-2" aria-label="Linkedin Profile" />
+                    <p>Linkedin</p>
+                </a>
+                <a href={IndexData.socials.github} class="flex flex-row border gap-2 items-center p-3 rounded-md hover:bg-gray-700" aria-label="GitHub Profile" target="_blank" rel="noopener noreferrer">
+                    <Icon name="lucide:github" class="my-1 mx-2" aria-label="Github Profile" />
+                    <p>Github</p>
+                </a>
+                <a href={IndexData.socials.instagram} class="flex flex-row border gap-2 items-center p-3 rounded-md hover:bg-gray-700" aria-label="Instagram Profile" target="_blank" rel="noopener noreferrer">
+                    <Icon name="lucide:instagram" class="my-1 mx-2" aria-label="Instagram Profile" />
+                    <p>Instagram</p>
+                </a>
+                <a href={"mailto:" +IndexData.socials.email} class="flex flex-row border gap-2 items-center p-3 rounded-md hover:bg-gray-700" aria-label="Email Address" target="_blank" rel="noopener noreferrer">
+                    <Icon name="lucide:mail" class="my-1 mx-2" aria-label="Email Address" />
+                    <p>Email ({IndexData.socials.email})</p>
+                </a>
+            </div>
+        </section>
+    </main>
+</Layout>

@@ -1,0 +1,54 @@
+---
+import { Icon } from "astro-icon/components";
+
+interface Props {
+    project: {
+        id: number;
+        name: string;
+        categories: string[];
+        status: string;
+        description: string;
+        link: string;
+    };
+}
+
+const {project} = Astro.props;
+let borderColor = "border-gray-300"
+if (project.status.toLowerCase() === "on progress"){
+    borderColor = "border-amber-300"
+}
+if (project.status.toLowerCase() === "completed"){
+    borderColor = "border-green-400"
+}
+---
+
+
+<div class={`flex flex-col gap-4 border-2 rounded-md p-2 sm:p-3 ${borderColor}`}>
+    <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+        <p class="text-xl">{project.name}</p>
+        <div class="flex flex-wrap gap-2 sm:ml-auto">
+            {project.categories.map((category) => (
+                <div class="border rounded-md py-1 px-2 border-purple-400">
+                    {category}
+                </div>
+            ))}      
+            <div class={`border rounded-md py-1 px-2 ${borderColor}`}>
+                {project.status}
+            </div>
+        </div>
+    </div>
+    <p>{project.description}</p>
+    <div class="flex flex-row gap-4">
+        <a class="flex border-b gap-2 w-fit items-center" href={project.link} target="_blank" rel="noopener noreferrer">
+            <span>Open Project</span>
+            <Icon name="lucide:arrow-up-right" class="w-4 h-4" />
+        </a>
+        {false && (
+            <a class="flex border-b gap-2 w-fit items-center" href={"/projects/" + project.id} target="_blank" rel="noopener noreferrer">
+                <span>Open Detail</span>
+                <Icon name="lucide:arrow-up-right" class="w-4 h-4" />
+            </a>               
+        )}
+  
+    </div>
+</div>

@@ -1,0 +1,90 @@
+{
+    "fullname": "Putu Surya Wibawa Taksu",
+    "school": "Binus University",
+    "major": "Cyber Security",
+    "education": "Undergraduate",
+    "description": "I'm a Cyber Security undergraduate at BINUS University. This portfolio documents my projects, CTF participation, community experience, and ongoing learning in cybersecurity",
+    "socials": {
+        "linkedin": "https://www.linkedin.com/in/putu-surya-wibawa-taksu-362694325",
+        "github": "https://github.com/putusuryawibawa",
+        "instagram": "https://instagram.com/putusuryawibawa",
+        "email": "putusuryawibawataksu@gmail.com",
+        "cv": "https://drive.google.com/file/d/137ChANlKpaQnBxM4hYYJ2kvcta8EUaQD/view?usp=sharing"
+    },
+    "projects": [
+        {
+            "id": 1,
+            "name": "CTF Writeup",
+            "categories": ["CTF", "PicoCTF"],
+            "status": "On Progress",
+            "description": "This is my CTF writeup collection",
+            "link": "https://github.com/putusuryawibawa/ctf-writeup"
+        }
+    ],
+    "experiences": [
+        {
+            "id": 1,
+            "name": "Cyber Security Community",
+            "categories": ["Community", "Cyber Security"],
+            "description": "Cyber Security Community (CSC) is a student organization at BINUS University that brings together students interested in cybersecurity. The community provides opportunities to learn, share knowledge, and develop technical skills through collaborative learning, discussions, training, and cybersecurity-related events and competitions.",
+            "startdate": "January 2025",
+            "stopdate": "December 2026",
+            "link": "https://student-activity.binus.ac.id/csc/",
+            "imagepath": "/experiences/CSC-logo.jpeg"
+        }
+    ],
+    "activities": [
+        {
+            "id": 1,
+            "name": "IT-Fest CTF 2026",
+            "categories": ["CTF competition"],
+            "description": "Participated in IT-Fest CTF 2026, challenging my cybersecurity knowledge and problem-solving skills through various Capture The Flag challenges.",
+            "startdate": "10 August 2026",
+            "stopdate": "",
+            "link": ""
+        },
+        {
+            "id": 2,
+            "name": "CTF Techtonic 2026",
+            "categories": ["CTF competition"],
+            "description": "Participated in CTF Techtonic 2026, gaining hands-on experience in solving cybersecurity challenges and exploring different aspects of Capture The Flag competitions.",
+            "startdate": "5 September 2026",
+            "stopdate": "",
+            "link": ""
+        }
+    ],
+    "certificates": [
+        {
+            "id": 1,
+            "name": "Cyber Security Awareness Day 2025",
+            "categories": ["Event", "Seminar"],
+            "source": "Cyber Security Community",
+            "description": "I am the treasurer of the Cyber Security Awareness Day 2025 event",
+            "achievedate": "2 December 2025",
+            "filepath": "/certificates/Cyber Security Awareness Day 2025.pdf"
+        },
+        {
+            "id": 2,
+            "name": "CTF Techtonic 2026",
+            "categories": ["CTF competition"],
+            "source": "Techtonic Expo",
+            "description": "I only managed to enter as a participant and have not yet made it through to the final stage in this CTF competition",
+            "achievedate": "",
+            "filepath": "/certificates/CTF Techtonic 2026.pdf"
+        }
+    ],
+    "skills": [
+        {
+            "name": "Cyber Security",
+            "lists": ["Kali linux", "Burp suite", "Nmap"]
+        },
+        {
+            "name": "Programming",
+            "lists": ["Python", "C", "Java" , "Bash", "TypeScript"]
+        },
+        {
+            "name": "Framework Library",
+            "lists": ["Astro", "Flask"]
+        }
+    ]
+}

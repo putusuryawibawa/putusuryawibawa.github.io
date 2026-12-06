@@ -1,0 +1,50 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+    activity: {
+        id: number;
+        name: string;
+        categories: string[];
+        description: string;
+        startdate: string;
+        stopdate?: string;
+        link?: string;
+    };
+}
+
+const { activity } = Astro.props;
+
+let fulldate = ""
+if (!activity.stopdate || activity.stopdate === ""){
+    fulldate = activity.startdate;
+}
+else {
+    fulldate = activity.startdate + " - "  + activity.stopdate;
+}
+---
+
+<div class="flex flex-col gap-4 border-2 rounded-md p-2 sm:p-3 border-cyan-400">
+    <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+        <div>
+            <p class="text-xl">{activity.name}</p>
+            <p>{fulldate}</p>
+        </div>
+        <div class="flex flex-wrap gap-2 sm:ml-auto">
+            {activity.categories.map((category) => (
+                <div class="border rounded-md py-1 px-2 border-purple-400">
+                    {category}
+                </div>
+            ))}
+        </div>            
+    </div>
+    <p>{activity.description}</p>
+    <div>
+        {activity.link && (
+            <a href={activity.link} class="flex border-b gap-2 w-fit items-center" target="_blank" rel="noopener noreferrer">
+                <span>Open Website</span>
+                <Icon name="lucide:arrow-up-right" class="w-4 h-4" />
+            </a>
+        )}
+    </div>
+</div>
